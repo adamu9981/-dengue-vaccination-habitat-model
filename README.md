@@ -2,15 +2,25 @@
 
 MATLAB code and data for the paper
 
-> **When can vaccination and larval habitat reduction eliminate dengue? A seasonal model with waning cross-protection**
+> **When can vaccination and larval habitat reduction eliminate dengue? A model with waning cross-protection and a dynamic aquatic stage**
 > Adamu Yusha'u, Usa Wannasingha Humphries, Angkool Wangwongchai.
-> Submitted to the *Bulletin of Mathematical Biology*.
+> Submitted to the *Journal of Mathematical Biology*.
 
 The code fits a dengue transmission model to weekly surveillance data from Health Region 11, southern Thailand (2024), and reproduces every model figure and result in the paper. That includes the calibration, the reproduction numbers (autonomous and periodic), the profile likelihood, the vaccination × habitat-reduction scenarios, the bifurcation analysis and the LHS–PRCC sensitivity analysis.
 
+## Repository layout
+
+| Location | Contents |
+|---|---|
+| top level (`*.m`) | MATLAB implementation: model, fitting, profiles, scenarios and every figure |
+| `hr11_2024_weekly.csv` | Weekly reported cases, Health Region 11, 2024 (51 weeks) |
+| `LICENSE` | MIT licence for the code |
+
+The code reproduces the published estimates (penalised negative log-likelihood 249.9, periodic R0 1.50) and every figure in the paper.
+
 ## Requirements
 
-- MATLAB R2020a or later (`tiledlayout`, `exportgraphics`)
+- MATLAB R2020a or later (`tiledlayout`, `exportgraphics`). The results in the paper were produced with MATLAB R2026b.
 - Optimization Toolbox (`fmincon`)
 - Global Optimization Toolbox (`particleswarm`), only if you run the fit from scratch (`WARM_START = false`)
 - Statistics and Machine Learning Toolbox (`lhsdesign`, `tiedrank`, `tcdf`), only for `fig_prcc.m`
@@ -68,7 +78,7 @@ To run one step at a time, follow the order below. A script that reads a `.mat` 
 | `fit_revised.m` (calls `plot_fit.m`) | `fit_revised_result.mat`, `Fig_fit_revised` | 2–5 min |
 | `fig_dfe.m` | `Fig_dfe` | < 1 min |
 | `fig_basin.m` | `Fig_basin_EE` | 1–3 min |
-| `profile_sh0.m` | `profile_sh0_result.mat` | 5–15 min |
+| `profile_sh0.m` | `profile_sh0_result.mat` (optional) | 20–30 min |
 | `fig_profile.m` | `Fig_profile_revised` | < 1 min |
 | `scenario_grid.m` | `scenario_grid_result.mat` | 1–3 min |
 | `fig_combined.m` | `Fig_combined` | < 1 min |
